@@ -1,0 +1,22 @@
+{
+  "name": "edu-exp3-application",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "学生教务管理系统，包含选课、成绩管理和教务档案",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "bootstrap:accounts": "node scripts/bootstrap-accounts.js",
+    "check": "node --check src/server.js && node --check src/config.js && node --check src/db.js && node --check src/security.js && node --check src/routes.js && node --check src/student-profile.js && node --check src/teacher-archive.js && node --check public/app.js && node --check public/archives.js && node --check scripts/bootstrap-accounts.js"
+  },
+  "dependencies": {
+    "argon2": "^0.45.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "mysql2": "^3.15.3"
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="面向高校本科教务的学生教务管理系统">
+    <meta name="theme-color" content="#1e5eff">
+    <title>学生教务管理系统 · 实验三</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+    <div class="app-shell">
+      <section id="loginView" class="login-layout" aria-labelledby="loginTitle">
+        <div class="brand-panel">
+          <h1>学生教务管理系统</h1>
+        </div>
+        <div class="login-card">
+          <div class="card-heading">
+            <p class="eyebrow">SECURE SIGN IN</p>
+            <h2 id="loginTitle">登录工作台</h2>
+            <p>使用学校分配的账号访问对应教务功能。</p>
+          </div>
+          <form id="loginForm" class="stack-form" novalidate>
+            <label for="username">账号
+              <input id="username" name="username" autocomplete="username" required maxlength="80" placeholder="例如 student.2024001001" aria-describedby="usernameHint">
+            </label>
+            <p id="usernameHint" class="field-hint">支持学生、教师与教务账号。</p>
+            <label for="password">密码
+              <span class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200" placeholder="请输入密码" aria-describedby="passwordHint"><button id="passwordToggle" class="password-toggle" type="button" aria-label="显示密码" aria-pressed="false">显示</button></span>
+            </label>
+            <p id="passwordHint" class="field-hint">密码仅用于本次登录校验。</p>
+            <button id="loginButton" class="primary-button" type="submit"><span>进入系统</span><span class="button-arrow" aria-hidden="true">→</span></button>
+            <p id="loginError" class="form-message error" role="alert" aria-live="assertive" hidden></p>
+          </form>
+          <p class="security-note"><span class="status-dot" aria-hidden="true"></span>安全连接 · 操作会记录审计请求编号</p>
+        </div>
+      </section>
+
+      <section id="appView" class="app-view" hidden>
+        <header class="topbar">
+          <div class="topbar-brand"><span class="brand-mark small" aria-hidden="true">教</span><span class="topbar-brand-copy"><strong>学生教务管理系统</strong><small>本科教务工作台</small></span></div>
+          <div class="topbar-actions"><span id="currentUser" class="user-chip"></span><button id="logoutButton" class="ghost-button" type="button" aria-label="退出当前账号">退出登录</button></div>
+        </header>
+        <div class="workspace">
+          <aside class="sidebar" aria-label="工作台侧栏">
+            <p class="eyebrow">WORKSPACE</p>
+            <nav id="navList" class="nav-list" aria-label="功能导航"></nav>
+            <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span><span>服务状态正常</span></div>
+          </aside>
+          <main id="mainContent" class="content-area" tabindex="-1">
+            <div class="page-heading"><div><p class="eyebrow" id="roleEyebrow">ACADEMIC SERVICES</p><h1 id="pageTitle">工作台</h1><p id="pageSubtitle">请选择左侧功能开始操作。</p></div><span id="requestBadge" class="request-badge" role="status" aria-live="polite" hidden></span></div>
+            <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+            <div id="studentPanel" class="panel-stack" hidden></div>
+            <div id="teacherPanel" class="panel-stack" hidden></div>
+            <div id="academicPanel" class="panel-stack" hidden></div>
+            <div id="auditPanel" class="panel-stack" hidden></div>
+          </main>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
